@@ -121,3 +121,18 @@ button:focus-visible, input:focus-visible {
   .mobile-deploy-summary { display: none; }
   .mobile-deploy > button { min-height: 44px; }
 }
+
+@media (max-width: 639px) {
+  .hud-top-row {
+    top: calc(10px + env(safe-area-inset-top, 0px));
+    left: max(10px, env(safe-area-inset-left, 0px));
+    right: max(10px, env(safe-area-inset-right, 0px));
+  }
+  .hud-status-column { width: calc(100% - 134px); }
+  .hud-match-status { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); width: 100%; gap: 4px; padding: 6px; }
+  .hud-match-status > span { display: none; }
+  .hud-match-status > div:not(.hidden) { grid-column: span 3; justify-content: center; }
+  .hud-match-status > button { grid-column: span 2; min-height: 44px; display: flex; align-items: center; justify-content: center; }
+  .hud-mobile-vitals { width: 100%; }
+  .hud-flight-banner { top: calc(224px + env(safe-area-inset-top, 0px)); width: calc(100% - 32px); }
+}
