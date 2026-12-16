@@ -120,7 +120,7 @@ export const GameHud: React.FC<GameHudProps> = ({
       )}
 
       {/* Top Row: Left Minimap + Right Alive/Kills/Kill-Feed */}
-      <div className="fixed top-2.5 sm:top-4 left-2.5 sm:left-4 right-2.5 sm:right-4 z-30 flex items-start justify-between gap-2 sm:gap-4 pointer-events-none">
+      <div className="hud-top-row fixed top-2.5 sm:top-4 left-2.5 sm:left-4 right-2.5 sm:right-4 z-30 flex items-start justify-between gap-2 sm:gap-4 pointer-events-none">
         <div className="pointer-events-auto">
           <Minimap hud={hud} onOpenMap={() => setMapOpen(true)} />
           {hud.outsideZone && (
@@ -137,8 +137,8 @@ export const GameHud: React.FC<GameHudProps> = ({
           )}
         </div>
 
-        <div className="flex flex-col items-end gap-1.5 sm:gap-2">
-          <div className="pointer-events-auto flex items-center gap-2 sm:gap-3.5 bg-[#0B0E14]/90 border border-white/15 rounded-lg px-2.5 sm:px-4 py-1.5 sm:py-2 text-xs">
+        <div className="hud-status-column flex flex-col items-end gap-1.5 sm:gap-2">
+          <div className="hud-match-status pointer-events-auto flex items-center gap-2 sm:gap-3.5 bg-[#0B0E14]/90 border border-white/15 rounded-lg px-2.5 sm:px-4 py-1.5 sm:py-2 text-xs">
             <div className="flex items-center gap-1">
               <span className="text-slate-400">Alive</span>
               <span className="font-mono-num text-sm sm:text-base font-bold text-white">
@@ -197,7 +197,7 @@ export const GameHud: React.FC<GameHudProps> = ({
 
           {/* Mobile Compact Armor / EP / HP Vitals under top-right */}
           {settings.showTouchControls && (
-            <div className="md:hidden w-[170px] bg-[#0B0E14]/88 border border-white/14 rounded-lg px-2.5 py-1.5 space-y-1">
+            <div className="hud-mobile-vitals md:hidden w-[170px] bg-[#0B0E14]/88 border border-white/14 rounded-lg px-2.5 py-1.5 space-y-1">
               <div className="flex items-center justify-between text-[10px]">
                 <span className="text-cyan-300 font-medium">Armor</span>
                 <span className="font-mono-num text-cyan-300 font-bold">{hud.armor}</span>
@@ -246,7 +246,7 @@ export const GameHud: React.FC<GameHudProps> = ({
       {/* Aeroplane Flight & Jump Banner */}
       {hud.phase === 'plane' && (
         <>
-          <div className="fixed top-16 sm:top-20 left-1/2 -translate-x-1/2 max-w-[calc(100vw-24px)] bg-[#0B0E14]/90 border border-amber-400/60 rounded-xl px-3 sm:px-4 py-1.5 sm:py-2 text-center pointer-events-none">
+          <div className="hud-flight-banner fixed top-16 sm:top-20 left-1/2 -translate-x-1/2 max-w-[calc(100vw-24px)] bg-[#0B0E14]/90 border border-amber-400/60 rounded-xl px-3 sm:px-4 py-1.5 sm:py-2 text-center pointer-events-none">
             <div className="font-display text-xs sm:text-sm font-bold text-amber-400 whitespace-nowrap flex items-center justify-center gap-1.5">
               <Plane className="w-4 h-4 shrink-0" />
               <span>Transport Plane · {hud.altitude}m</span>
@@ -275,7 +275,7 @@ export const GameHud: React.FC<GameHudProps> = ({
 
       {/* Parachute Descent Banner */}
       {hud.phase === 'dropping' && (
-        <div className="fixed top-16 sm:top-20 left-1/2 -translate-x-1/2 max-w-[calc(100vw-24px)] bg-[#0B0E14]/88 border border-amber-400/50 rounded-xl px-3.5 sm:px-4 py-1.5 sm:py-2 text-center pointer-events-none">
+        <div className="hud-flight-banner fixed top-16 sm:top-20 left-1/2 -translate-x-1/2 max-w-[calc(100vw-24px)] bg-[#0B0E14]/88 border border-amber-400/50 rounded-xl px-3.5 sm:px-4 py-1.5 sm:py-2 text-center pointer-events-none">
           <div className="font-display text-xs sm:text-sm font-bold text-amber-400 whitespace-nowrap">
             Parachute Drop · {hud.altitude}m
           </div>

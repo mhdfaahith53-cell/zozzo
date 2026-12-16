@@ -153,7 +153,7 @@ export const TouchControls: React.FC<TouchControlsProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 pointer-events-none z-20 touch-none select-none">
+    <div className="touch-controls fixed pointer-events-none z-20 touch-none select-none">
       {/* Touch-drag camera look zone across open battlefield */}
       <div
         className={`absolute top-14 right-0 bottom-36 pointer-events-auto touch-none ${

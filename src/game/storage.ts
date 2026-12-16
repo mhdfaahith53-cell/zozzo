@@ -107,14 +107,19 @@ function detectTouchDevice(): boolean {
 }
 
 export function loadSettings(): PlayerSettings {
+  const defaults: PlayerSettings = {
+    ...DEFAULT_SETTINGS,
+    showTouchControls: detectTouchDevice(),
+    graphicsQuality: detectTouchDevice() ? 'balanced' : 'high',
+  };
   try {
     const raw = localStorage.getItem(SETTINGS_KEY);
     if (!raw) {
-      return { ...DEFAULT_SETTINGS, showTouchControls: detectTouchDevice() };
+      return { ...defaults };
     }
     const parsed = JSON.parse(raw) as Partial<PlayerSettings>;
     return {
-      ...DEFAULT_SETTINGS,
+      ...defaults,
       ...parsed,
       showTouchControls:
         typeof parsed.showTouchControls === 'boolean'
@@ -122,7 +127,7 @@ export function loadSettings(): PlayerSettings {
           : detectTouchDevice(),
     };
   } catch {
-    return { ...DEFAULT_SETTINGS, showTouchControls: detectTouchDevice() };
+    return { ...defaults };
   }
 }
 

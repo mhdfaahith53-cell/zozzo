@@ -9,6 +9,10 @@ import {
   Sliders,
   Sparkles,
   PackageCheck,
+  Play,
+  Trophy,
+  ChevronRight,
+  Shield,
 } from 'lucide-react';
 import {
   CareerStats,
@@ -75,24 +79,25 @@ export const LobbyOverlay: React.FC<LobbyOverlayProps> = ({
   const activeOperator =
     OPERATORS.find((op) => op.gender === settings.gender) ?? OPERATORS[0];
 
-  const navTabs: Array<{ id: LobbyTab; label: string }> = [
-    { id: 'play', label: 'Play' },
-    { id: 'character', label: 'Character' },
-    { id: 'armory', label: 'Armory' },
-    { id: 'settings', label: 'Settings' },
-    { id: 'career', label: 'Career' },
+  const navTabs: Array<{ id: LobbyTab; label: string; icon: typeof Play }> = [
+    { id: 'play', label: 'Play', icon: Play },
+    { id: 'character', label: 'Operator', icon: User },
+    { id: 'armory', label: 'Armory', icon: Crosshair },
+    { id: 'settings', label: 'Settings', icon: Sliders },
+    { id: 'career', label: 'Career', icon: Trophy },
   ];
 
   return (
-    <div className="fixed inset-0 z-10 flex flex-col justify-between pointer-events-none">
+    <div className="lobby-shell fixed inset-0 z-10 flex flex-col justify-between pointer-events-none">
       {/* Three-Zone Top Bar: Brand — Nav Links — Primary Action */}
-      <header className="pointer-events-auto flex items-center justify-between gap-4 sm:gap-8 px-3 sm:px-6 py-3 sm:py-3.5 bg-[#0B0E14]/90 border-b border-white/10">
+      <header className="lobby-header pointer-events-auto flex items-center justify-between gap-4 sm:gap-8 px-3 sm:px-6 py-3 sm:py-3.5 bg-[#0B0E14]/90 border-b border-white/10">
         <span className="font-display text-xl sm:text-2xl font-bold tracking-wider text-amber-400 whitespace-nowrap shrink-0">
-          ZOZO
+          ZOZO<span className="brand-caption">BATTLE ROYALE</span>
         </span>
+        <span className="lobby-device"><Smartphone size={14} /> READY TO PLAY</span>
 
         <nav
-          className="flex items-center gap-3.5 sm:gap-7 text-xs sm:text-sm font-medium overflow-x-auto no-scrollbar"
+          className="lobby-nav flex items-center gap-3.5 sm:gap-7 text-xs sm:text-sm font-medium"
           aria-label="Lobby Navigation"
         >
           {navTabs.map((item) => (
@@ -100,12 +105,14 @@ export const LobbyOverlay: React.FC<LobbyOverlayProps> = ({
               key={item.id}
               type="button"
               onClick={() => setTab(item.id)}
+              aria-current={tab === item.id ? 'page' : undefined}
               className={`whitespace-nowrap shrink-0 py-1 border-b-2 transition-colors ${
                 tab === item.id
                   ? 'border-amber-400 text-white font-semibold'
                   : 'border-transparent text-slate-400 hover:text-slate-100'
               }`}
             >
+              <item.icon className="lobby-nav-icon" aria-hidden="true" />
               {item.label}
             </button>
           ))}
@@ -114,16 +121,27 @@ export const LobbyOverlay: React.FC<LobbyOverlayProps> = ({
         <button
           type="button"
           onClick={() => onDeploy(settings.dropZone)}
-          className="min-h-[38px] px-4 sm:px-5 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-display font-bold text-xs sm:text-sm tracking-wide transition-colors whitespace-nowrap shrink-0"
+          className="lobby-header-deploy min-h-[44px] px-4 sm:px-5 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-display font-bold text-xs sm:text-sm tracking-wide transition-colors whitespace-nowrap shrink-0"
         >
           Deploy
         </button>
       </header>
 
       {/* Main Content Area (Center stays unobstructed on Play & Character for live 3D Operator rotation) */}
-      <div className="pointer-events-none flex-1 min-h-0 flex flex-col md:flex-row items-center md:items-center justify-start md:justify-between px-3 sm:px-6 py-3 sm:py-6 overflow-y-auto touch-pan-y overscroll-contain gap-4">
+      <div className="lobby-content pointer-events-auto md:pointer-events-none flex-1 min-h-0 flex flex-col md:flex-row items-center md:items-center justify-start md:justify-between px-3 sm:px-6 py-3 sm:py-6 overflow-y-auto touch-pan-y overscroll-contain gap-4">
         {tab === 'play' && (
           <>
+            <section className="mobile-mission" aria-labelledby="mission-title">
+              <div className="mission-eyebrow"><span /> SOLO · VS BOTS</div>
+              <div className="mission-art" aria-hidden="true"><Crosshair /></div>
+              <h1 id="mission-title">ONE ISLAND.<br /><span>BE THE LAST.</span></h1>
+              <p>Your next drop starts here.</p>
+              <div className="mission-tags">
+                <span><User size={13} />21 survivors</span>
+                <span><Shield size={13} />Battle royale</span>
+              </div>
+              <div className="mission-tip"><Smartphone size={17} /><span>Move with the joystick. Swipe to aim.<br /><strong>Hold FIRE to shoot.</strong></span></div>
+            </section>
             {/* Left Tactical Column: Drop Zone & Active 4-Slot Loadout */}
             <aside className="pointer-events-auto w-full max-w-[360px] md:max-w-[330px] flex flex-col gap-3.5 sm:gap-4">
               <section className="bg-[#0B0E14]/88 border border-white/12 rounded-xl p-4">
@@ -143,6 +161,7 @@ export const LobbyOverlay: React.FC<LobbyOverlayProps> = ({
                         key={zone.id}
                         type="button"
                         onClick={() => onUpdateSettings({ dropZone: zone.id })}
+                        aria-pressed={active}
                         className={`text-left px-3.5 py-2.5 rounded-lg border transition-colors ${
                           active
                             ? 'bg-amber-500/15 border-amber-400/80 text-white'
@@ -290,7 +309,7 @@ export const LobbyOverlay: React.FC<LobbyOverlayProps> = ({
               <button
                 type="button"
                 onClick={() => onDeploy(settings.dropZone)}
-                className="w-full py-3.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-display font-bold text-base tracking-wide shadow-lg transition-colors"
+                className="hidden md:block w-full py-3.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-display font-bold text-base tracking-wide shadow-lg transition-colors"
               >
                 Start Match · Drop Now
               </button>
@@ -755,7 +774,13 @@ export const LobbyOverlay: React.FC<LobbyOverlayProps> = ({
       </div>
 
       {/* Footer Keystrip */}
-      <footer className="pointer-events-auto px-3 sm:px-6 py-2 sm:py-2.5 bg-[#0B0E14]/86 border-t border-white/10 flex flex-wrap items-center justify-between gap-2 sm:gap-4 text-[11px] sm:text-xs text-slate-400">
+      <div className="mobile-deploy pointer-events-auto">
+        <div className="mobile-deploy-summary"><span>SOLO · {DROP_ZONES.find((zone) => zone.id === settings.dropZone)?.name}</span><span>{settings.showTouchControls ? 'Touch controls on' : 'Keyboard + mouse'}</span></div>
+        <button type="button" onClick={() => onDeploy(settings.dropZone)}>
+          <Play size={20} fill="currentColor" aria-hidden="true" /> START MATCH <ChevronRight size={21} aria-hidden="true" />
+        </button>
+      </div>
+      <footer className="lobby-footer pointer-events-auto px-3 sm:px-6 py-2 sm:py-2.5 bg-[#0B0E14]/86 border-t border-white/10 flex flex-wrap items-center justify-between gap-2 sm:gap-4 text-[11px] sm:text-xs text-slate-400">
         <span className="hidden sm:inline">
           WASD Move · Left Fire · Right Scope · 1–4 Guns · G Gloo Wall · H Medkit · E Mushroom/Loot · M Map
         </span>
